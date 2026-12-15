@@ -1,30 +1,12 @@
 import Icon from "@/components/Icon";
 import OfficeMap, { OFFICE_MAP_URL } from "@/components/OfficeMap";
 import Reveal from "@/components/about/Reveal";
+import {
+  socialLinks,
+  WHATSAPP_URL,
+  whatsappSocial,
+} from "@/components/socialLinks";
 import ContactPageForm from "./ContactPageForm";
-
-const socials = [
-  {
-    label: "Instagram",
-    href: "#",
-    path: "M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5A3.95 3.95 0 0 0 7.75 20.2h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5A3.95 3.95 0 0 0 16.25 3.8zm8.85 1.45a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM12 7.1A4.9 4.9 0 1 1 7.1 12 4.9 4.9 0 0 1 12 7.1zm0 1.8A3.1 3.1 0 1 0 15.1 12 3.1 3.1 0 0 0 12 8.9z",
-  },
-  {
-    label: "Facebook",
-    href: "#",
-    path: "M13.5 22v-8.1h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.2h2.7V22z",
-  },
-  {
-    label: "LinkedIn",
-    href: "#",
-    path: "M6.2 9H3.5v11.5h2.7zm-1.35-5.1a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM20.5 13.3c0-3-1.6-4.4-3.8-4.4a3.3 3.3 0 0 0-3 1.6V9H11v11.5h2.7v-5.8c0-.3 0-.7.1-1 .3-.7 1-1.5 2.1-1.5 1.5 0 2.1 1.1 2.1 2.7v5.6H21z",
-  },
-  {
-    label: "WhatsApp",
-    href: "https://wa.me/971585666955",
-    path: "M12.04 2.1a9.8 9.8 0 0 0-8.4 14.8L2.4 21.9l5.2-1.36a9.8 9.8 0 1 0 4.44-18.44zm5.7 14.1a8.1 8.1 0 0 1-9.1 1.35l-.45-.27-3.1.81.83-3-.28-.47a8.1 8.1 0 1 1 12.1 1.58zm-1.95-4.55c-.16-.08-.94-.46-1.08-.52s-.25-.08-.36.08-.41.52-.5.62-.19.12-.35.04a5.6 5.6 0 0 1-2.75-2.4c-.2-.35.2-.33.56-1.1.06-.12.03-.23 0-.31s-.36-.87-.49-1.19-.26-.27-.36-.28h-.3c-.1 0-.27.04-.41.2s-.54.53-.54 1.28.55 1.49.63 1.59a7.5 7.5 0 0 0 3.4 2.86c1.2.48 1.7.46 2.3.39.35-.05 1.07-.44 1.22-.86s.15-.79.1-.86-.15-.12-.31-.2z",
-  },
-];
 
 export default function ContactView() {
   return (
@@ -90,15 +72,14 @@ export default function ContactView() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  {socials.map((item) => (
+                  {socialLinks.map((item) => (
                     <a
                       key={item.label}
                       href={item.href}
                       aria-label={item.label}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1F4F4A] text-white transition hover:bg-[#0C665C]"
-                      {...(item.href.startsWith("http")
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -112,7 +93,7 @@ export default function ContactView() {
                 </div>
 
                 <a
-                  href="https://wa.me/971585666955"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 pt-1 font-manrope text-base font-semibold text-[#1F4F4A] transition hover:text-[#0C665C]"
@@ -123,7 +104,7 @@ export default function ContactView() {
                       className="h-4 w-4 fill-current"
                       aria-hidden="true"
                     >
-                      <path d={socials[3].path} />
+                      <path d={whatsappSocial.path} />
                     </svg>
                   </span>
                   +971-58-5666955

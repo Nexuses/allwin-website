@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Icon from "../Icon";
+import { WHATSAPP_URL } from "../socialLinks";
 
 /** Finance-themed stock clip: investor reviewing charts on a tablet */
 const HERO_VIDEO =
@@ -67,7 +68,7 @@ export default function Hero() {
               </a>
               <a
                 className="flex items-center gap-2 rounded-full border border-[#1F4F4A]/20 bg-white/80 px-6 py-3.5 text-sm font-medium text-[#1F4F4A] backdrop-blur-xs transition-all duration-300 hover:bg-white md:text-base"
-                href="https://wa.me/971585666955"
+                href={WHATSAPP_URL}
                 rel="noopener noreferrer"
                 target="_blank"
               >
