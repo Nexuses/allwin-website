@@ -198,8 +198,6 @@ const achievements = [
   { value: 20, suffix: "+", label: "Achievements" },
 ];
 
-const teamSlots = ["Director", "Director", "Management"];
-
 const gridOverlay =
   "linear-gradient(to right, rgba(243,239,227,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(243,239,227,0.12) 1px, transparent 1px)";
 
@@ -324,37 +322,6 @@ export default function AboutView() {
                   {item.text}
                 </p>
               </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#1F4F4A] text-white py-20 lg:py-28 overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-12 items-center">
-          <Reveal className="lg:col-span-5">
-            <h2 className="font-manrope text-3xl sm:text-4xl font-bold tracking-tight mb-5">
-              Meet Our Team
-            </h2>
-            <p className="font-inter text-white/80 leading-relaxed">
-              Our directors and management team are seasoned bankers with
-              extensive international experience in mortgage, SME and corporate
-              finance. What sets them apart is their passion for putting that
-              knowledge to work for you.
-            </p>
-          </Reveal>
-          <div className="lg:col-span-7 grid sm:grid-cols-3 gap-4">
-            {teamSlots.map((role, index) => (
-              <Reveal key={`${role}-${index}`} delay={index * 90}>
-                <article className="rounded-3xl bg-white/5 border border-white/10 p-4 h-full transition-transform duration-500 hover:-translate-y-1">
-                  <div className="aspect-[4/5] rounded-2xl bg-gradient-to-br from-[#385445] to-[#0C665C] mb-4 flex items-end p-4">
-                    <Icon name="person" className="text-[42px] text-white/70" />
-                  </div>
-                  <h3 className="font-manrope font-bold">{role}</h3>
-                  <p className="font-inter text-sm text-white/60 mt-1">
-                    Photo, name, title and a short bio will be added here.
-                  </p>
-                </article>
-              </Reveal>
             ))}
           </div>
         </div>
